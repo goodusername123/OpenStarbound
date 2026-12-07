@@ -35,8 +35,9 @@ string(APPEND windows_defs " /D_FORCENAMELESSUNION") # Due to -D__STDC__ to acce
 set(ignore_werror "/WX-")
 cmake_language(DEFER CALL add_compile_options "/WX-") # make sure the flag is added at the end!
 
+# (Disabled for causing resulting binaries to require SSE4.2)
 # general architecture flags
-set(arch_flags "-mcrc32 -msse4.2 -maes -mpclmul")
+#set(arch_flags "-mcrc32 -msse4.2 -maes -mpclmul")
 # -mcrc32 for libpq
 # -mrtm for tbb (will break qtdeclarative since it cannot run the executables in CI)
 # -msse4.2 for everything which normally cl can use. (Otherwise strict sse2 only.)
